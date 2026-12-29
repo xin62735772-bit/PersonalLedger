@@ -805,8 +805,9 @@ document.querySelectorAll('.nav-item').forEach(el => { el.onclick = () => switch
 function switchPage(p){
   document.querySelectorAll('.nav-item').forEach(n => n.classList.toggle('active', n.dataset.page === p));
   document.querySelectorAll('.page').forEach(pg => pg.classList.toggle('active', pg.id === 'page-' + p));
-  $('#pageTitle').textContent = t('title.' + p);
-  $('#pageHint').textContent = t('hint.' + p);
+  const tk = (p === 'dashboard') ? 'home' : p;
+  $('#pageTitle').textContent = t('title.' + tk);
+  $('#pageHint').textContent = t('hint.' + tk);
   refreshAll();
 }
 
