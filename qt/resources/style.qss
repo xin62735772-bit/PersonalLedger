@@ -1,0 +1,163 @@
+/* ============================================================
+   记账本 · Ledgerly  全局样式表（深色现代风格）
+   与 HTML 原型 preview.html 保持一致的配色
+   ============================================================ */
+
+QWidget {
+    font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: #e8ecf6;
+}
+
+QMainWindow, QWidget#Root { background: #0e1320; }
+
+/* ---------- 侧边栏 ---------- */
+QFrame#Sidebar { background: #111827; border-right: 1px solid #1d2740; }
+
+QLabel#BrandLogo {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #6366f1, stop:1 #8b5cf6);
+    color: #ffffff;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: bold;
+}
+QLabel#BrandName { font-size: 17px; font-weight: bold; color: #e8ecf6; }
+QLabel#BrandSub  { color: #5c6886; font-size: 11px; }
+
+QLabel#Tip {
+    color: #8a94ad; font-size: 12px;
+    background: #171e2e; border: 1px solid #1d2740;
+    border-radius: 13px; padding: 12px;
+}
+
+QPushButton#NavButton {
+    background: transparent; color: #8a94ad; border: none;
+    border-radius: 11px; text-align: left; padding: 11px 13px; font-size: 14px;
+}
+QPushButton#NavButton:hover   { background: #171e2e; color: #e8ecf6; }
+QPushButton#NavButton:checked { background: rgba(99,102,241,40); color: #c7d2fe; }
+
+/* ---------- 顶栏 ---------- */
+QFrame#Topbar { background: #111827; border-bottom: 1px solid #1d2740; }
+QLabel#TopTitle { font-size: 19px; font-weight: bold; color: #e8ecf6; }
+QLabel#TopHint  { color: #8a94ad; font-size: 12px; }
+
+QPushButton#MonthNav {
+    background: #171e2e; color: #8a94ad; border: 1px solid #25304a;
+    border-radius: 8px; font-size: 16px;
+}
+QPushButton#MonthNav:hover { color: #e8ecf6; border-color: #5c6886; }
+
+/* ---------- 通用组件 ---------- */
+QLabel#SectionTitle {
+    color: #e8ecf6; font-size: 15px; font-weight: bold;
+    border-left: 3px solid #6366f1; padding-left: 8px;
+}
+QLabel#Muted { color: #8a94ad; }
+QLabel#Bold  { color: #e8ecf6; font-weight: bold; }
+
+QFrame#Card { background: #171e2e; border: 1px solid #1d2740; border-radius: 16px; }
+QFrame#RecentRow { background: transparent; border-bottom: 1px solid #1d2740; }
+
+/* 按钮 */
+QPushButton#PrimaryButton {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #6366f1, stop:1 #8b5cf6);
+    color: #ffffff; border: none; border-radius: 11px; padding: 9px 16px; font-weight: bold;
+}
+QPushButton#PrimaryButton:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #7178f4, stop:1 #9a6cf8);
+}
+
+QPushButton#GhostButton {
+    background: #1e2739; color: #e8ecf6; border: 1px solid #25304a;
+    border-radius: 10px; padding: 8px 14px;
+}
+QPushButton#GhostButton:hover { border-color: #5c6886; }
+QPushButton#GhostButton[small="true"] { padding: 4px 10px; font-size: 12px; }
+
+QPushButton#DangerButton {
+    background: rgba(248,113,113,36); color: #fca5a5;
+    border: 1px solid rgba(248,113,113,80); border-radius: 10px; padding: 8px 14px;
+}
+QPushButton#DangerButton:hover { background: rgba(248,113,113,60); }
+QPushButton#DangerButton[small="true"] { padding: 4px 10px; font-size: 12px; }
+
+/* 记录对话框的类型分段按钮 */
+QPushButton#SegButton {
+    background: #1e2739; color: #8a94ad; border: none;
+    border-radius: 8px; padding: 9px; font-weight: bold;
+}
+QPushButton#SegButton[segtype="expense"]:checked { background: rgba(248,113,113,36); color: #f87171; }
+QPushButton#SegButton[segtype="income"]:checked  { background: rgba(52,211,153,36);  color: #34d399; }
+
+/* 输入控件 */
+QLineEdit, QComboBox, QDoubleSpinBox, QDateEdit, QSpinBox {
+    background: #1e2739; border: 1px solid #25304a;
+    border-radius: 10px; padding: 8px 12px; color: #e8ecf6;
+}
+QLineEdit:focus, QComboBox:focus, QDoubleSpinBox:focus, QDateEdit:focus, QSpinBox:focus {
+    border: 1px solid #6366f1;
+}
+QComboBox::drop-down { border: none; width: 22px; }
+QComboBox QAbstractItemView {
+    background: #1e2739; color: #e8ecf6; border: 1px solid #25304a;
+    selection-background-color: #2a3550; outline: none;
+}
+
+/* 表格 */
+QTableWidget { background: transparent; border: none; gridline-color: transparent; }
+QTableWidget::item { padding: 6px 10px; border-bottom: 1px solid #1d2740; }
+QTableWidget::item:selected { background: #232f4a; color: #e8ecf6; }
+QHeaderView::section {
+    background: transparent; color: #5c6886; border: none;
+    border-bottom: 1px solid #25304a; padding: 8px 10px; font-size: 12px;
+}
+
+/* 进度条 */
+QProgressBar { background: #1e2739; border: none; border-radius: 5px; }
+QProgressBar::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #6366f1, stop:1 #8b5cf6);
+    border-radius: 5px;
+}
+QProgressBar[over="true"]::chunk {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:0, stop:0 #f59e0b, stop:1 #f87171);
+}
+
+/* 分类标签 */
+QFrame#CatChip { background: #1e2739; border: 1px solid #25304a; border-radius: 10px; }
+QPushButton#ChipRemove {
+    background: transparent; color: #5c6886; border: none;
+    font-size: 15px; padding: 0 2px;
+}
+QPushButton#ChipRemove:hover { color: #f87171; }
+
+/* 滚动条 */
+QScrollBar:vertical { background: transparent; width: 9px; margin: 0; }
+QScrollBar::handle:vertical { background: #25304a; border-radius: 4px; min-height: 30px; }
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical { height: 0; }
+QScrollBar:horizontal { background: transparent; height: 9px; }
+QScrollBar::handle:horizontal { background: #25304a; border-radius: 4px; min-width: 30px; }
+QScrollBar::add-line:horizontal, QScrollBar::sub-line:horizontal { width: 0; }
+
+/* 对话框与弹窗 */
+QDialog { background: #171e2e; }
+QMessageBox { background: #171e2e; }
+QMessageBox QLabel { color: #e8ecf6; }
+QMessageBox QPushButton {
+    background: #1e2739; color: #e8ecf6; border: 1px solid #25304a;
+    border-radius: 8px; padding: 6px 18px; min-width: 64px;
+}
+QMessageBox QPushButton:hover { border-color: #5c6886; }
+QMessageBox QPushButton:default {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1, stop:0 #6366f1, stop:1 #8b5cf6);
+    border: none; color: #ffffff;
+}
+
+/* 日历弹窗 */
+QCalendarWidget QWidget { background: #1e2739; color: #e8ecf6; }
+QCalendarWidget QAbstractItemView {
+    background: #1e2739; color: #e8ecf6;
+    selection-background-color: #6366f1; selection-color: #ffffff;
+}
+QCalendarWidget QToolButton { background: transparent; color: #e8ecf6; }
+QCalendarWidget QSpinBox { background: #1e2739; color: #e8ecf6; }
